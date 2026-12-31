@@ -1,0 +1,235 @@
+# Third-Party Notices (hybrid libraries, Han authorized 2026-12-30)
+
+MIT/Apache-2.0 libraries are bundled, plus one LGPL-2.1-only library
+(opencascade.js, Han authorized full-libs Lane 3, 2026-12-31) kept as a
+separate lazy module under the obligations below. No GPL code is copied;
+no Blender code is used.
+
+| Library | Version | License | Use | Loading |
+|---|---|---|---|---|
+| @dimforge/rapier3d-compat (Rapier) | 0.21.0 | Apache-2.0 | Physics adapter behind hybrid-physics contract; current solver remains fallback | Lazy chunk on selection, excluded from SW precache |
+| manifold-3d (Manifold) | 4.0.0 | Apache-2.0 | Boolean/CSG adapter behind hybrid-boolean contract | Lazy chunk+WASM on click, excluded from SW precache |
+| three (Three.js) incl. FBXLoader/USDLoader addons | 0.188.0 | MIT | Renderer adapter; FBX/USD import validation | Loaders lazy per format |
+| fflate (bundled in three examples) | 0.8.4 | MIT | ZIP/deflate for FBX/USD loaders | Shared lazy chunk |
+| @babylonjs/core | 9.40.0 | Apache-2.0 | Renderer adapter (diagnostic) | Lazy chunk |
+| @needle-tools/usd (OpenUSD 0.26.11 WASM) | 2.5.1 | MIT (package); bundled OpenUSD/MaterialX/OpenSubdiv/Draco notices in its THIRD_PARTY_NOTICES.txt | Real USD stage read/composition + real USDC crate authoring behind part6-usd interface (`/runtime` entry only) | Lazy chunk + WASM on first USD use, excluded from SW precache; asyncify WASM 40.8 MB (gzip 9.8 MB) or JSPI WASM 22.0 MB (gzip 5.7 MB), only the selected variant downloads |
+| alembic-web | 0.4.0 | MIT | Real Alembic Ogawa (.abc) reading behind part6-alembic interface; reader only, Ogawa writing NOT IMPLEMENTED | Lazy chunk on first Alembic use, excluded from SW precache; JS 49.9 KB (gzip 15.5 KB) |
+| opencascade.js (Open CASCADE Technology 7.4) | 1.1.1 | LGPL-2.1-only | CAD B-Rep adapter behind full-libs-occt contract (STEP AP214 import/export + tessellation; IGES export corrupt in this build, labelled) | Separate lazy chunk+WASM on CAD-mode click only, excluded from SW precache; WASM 65,864,037 bytes raw / ~13.9 MB gzip, JS glue ~330 KB; unpacked package 66.7 MB |
+
+### LGPL-2.1 obligations — opencascade.js / Open CASCADE Technology
+
+- **License:** GNU Lesser General Public License v2.1 only
+  (LGPL-2.1-only), as declared in the opencascade.js 1.1.1
+  package.json. Full license text ships in the package
+  (`node_modules/opencascade.js/LICENSE`) and at
+  https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+- **Corresponding source:** opencascade.js source (Emscripten port,
+  build scripts and patches) at
+  https://github.com/donalffons/opencascade.js (tag/release 1.1.1);
+  upstream Open CASCADE Technology 7.4 source at
+  https://dev.opencascade.org/ (OCCT is distributed under
+  LGPL-2.1 with the OCCT exception; the npm package declares
+  LGPL-2.1-only and we comply with the stricter reading).
+  No OCCT source was modified for this integration; the stock
+  published WASM binary is used unmodified.
+- **Separate-module / relink notice:** OCCT is not statically
+  linked into application code. It ships as a separate,
+  replaceable lazy module (`opencascade.wasm.wasm` + its JS glue
+  chunk, loaded by dynamic `import()` from
+  `apps/pwa/src/full-libs-occt.ts` only when CAD mode is first
+  used, excluded from the service-worker precache). Users may
+  replace that module with a modified LGPL-2.1 build of
+  opencascade.js/OCCT and relink by rebuilding the app
+  (`pnpm install` with the replaced package, then the production
+  build) — the app talks to it only through the documented
+  `CadEngine` contract in `packages/core/src/full-libs-occt.ts`,
+  so no application source changes are needed to relink against a
+  modified OCCT. Reverse engineering for debugging such a
+  replacement is not prohibited by this application.
+- **Attribution:** "Open CASCADE Technology" is a product of
+  Open Cascade SAS; "opencascade.js" is by Sebastian Alff
+  (donalffons). This application is not endorsed by either.
+- **Size budget (Han: 500–600 MB total OK):** CAD mode adds
+  ~66.7 MB unpacked / 65.9 MB WASM raw (~13.9 MB gzip transfer)
+  downloaded only on first CAD use, then runtime-cached.
+
+Full license texts ship inside each package in node_modules (LICENSE files).
+Mobile budget: initial load unchanged in kind (adapters lazy); Rapier chunk 4.34 MB (gzip 1.67 MB) downloads only when Rapier is selected; manifold WASM 602 KB only on boolean use; FBX/USD loaders ~121 KB precached for offline import.
+
+### Render Depth Assignment (Phases R1–R7, 2026-12-30)
+- **New third-party libraries added:** None (0). All Render Depth modules (`render-lighting`, `render-volumetrics`, `render-materials-depth`, `render-post`, `render-aov-pathtrace` and their Three.js adapter rigs) are clean-room TypeScript/GLSL built strictly on existing `three@0.188.0` (MIT).
+- `RectAreaLightUniformsLib` (bundled inside `three@0.188.0`, MIT) is dynamically imported as a lazy chunk (`247.26 kB` raw / `103.25 kB` gzip) only when RectAreaLight is enabled.
+
+## Animation Depth (Phases A1-A7) Notice
+- **New third-party dependencies added**: `0` (clean-room TypeScript).
+- **Bundled ML models**: `0` (`NOT_IMPLEMENTED_NO_BUNDLED_ML_MODEL`; adapter + synthetic pipeline only).
+- **Binary FBX**: no proprietary SDK/parser (`NOT_TESTED_REQUIRES_VERIFIED_ADAPTER`; FBX ASCII only).
+### Full-libs Lane 1: Pyodide + ufbx (Han authorized 2026-12-31)
+
+Han size budget 500–600 MB acceptable, lazy-load chunks, MIT/Apache
+preferred. One MPL-2.0 exception below, obligations documented.
+
+| Library | Version | License | Use | Loading |
+|---|---|---|---|---|
+| pyodide | 314.0.8 | MPL-2.0 (CPython itself PSF-2.0) | Real CPython 3.14 add-on runtime behind part6-python Pyodide adapter (`apps/pwa/src/hybrid-pyodide.ts`), han.* bridge, trusted code only | Lazy dynamic import on explicit user action; runtime assets ~13.9 MB copied to `dist/pyodide/`, excluded from SW precache, runtime-cached after first use |
+| ufbx | 0.25.0 @ 29903ab | MIT (chosen from dual MIT OR Unlicense; Copyright (c) 2020 Samuli Raivio) | FBX loader (binary + ASCII, animation/skinning) behind `apps/pwa/src/hybrid-ufbx.ts`; source vendored unmodified in `third_party/ufbx/` with LICENSE, SHA-256 pinned in `third_party/ufbx/README.md`, built to WASM with emscripten + original Han shim. Han approved adoption 2026-12-31. | Lazy dynamic import on explicit user action; WASM 331,960 B + JS glue 8,726 B, excluded from SW precache |
+
+Measured Pyodide sizes (npm unpacked 13,876,577 B):
+`pyodide.asm.wasm` 9,597,892 B, `python_stdlib.zip` 2,545,550 B,
+`pyodide.asm.mjs` 1,250,259 B, `pyodide-lock.json` 119,077 B,
+JS glue `pyodide.mjs` 17,758 B (bundled into the lazy chunk).
+numpy/wheels are NOT bundled (none ship in the npm package);
+`loadPackage` CDN fetching is never called.
+
+#### MPL-2.0 obligations (Pyodide)
+
+Pyodide is distributed under the Mozilla Public License 2.0
+(https://www.mozilla.org/MPL/2.0/); the CPython interpreter and
+standard library inside it are under the Python Software Foundation
+License 2.0. MPL-2.0 is file-level copyleft, not whole-work
+copyleft: our own application code that merely uses Pyodide through
+its public JS API is a "Larger Work" and is not required to be
+MPL-licensed. Obligations we must keep:
+
+1. **License notice:** recipients must be informed the Pyodide
+   runtime is MPL-2.0 and how to obtain the license text — this
+   file is that notice; keep it with distributions. (Note: the npm
+   package itself ships no LICENSE file, only `"license": "MPL-2.0"`
+   in package.json — another reason this notice must travel.)
+2. **Source availability:** if we distribute Pyodide in executable
+   form (the WASM/stdlib assets in `dist/pyodide/`), the
+   corresponding source must be available to recipients under
+   MPL-2.0 — upstream source: https://github.com/pyodide/pyodide
+   (version 314.0.8). We ship Pyodide unmodified.
+3. **Modifications:** if we ever modify Pyodide's own MPL-covered
+   files, those modified files must be made available under
+   MPL-2.0 with the license notice preserved; we currently modify
+   none (assets copied verbatim by vite.config.ts).
+4. **No additional restrictions / patent grant:** MPL-2.0 includes
+   a patent grant from contributors and forbids imposing further
+   restrictions on recipients' MPL rights in the covered files.
+5. **Notices preserved:** copyright/license notices in Pyodide
+   files must not be removed or altered.
+### Full-libs Lane 2 (OpenUSD + Alembic, 2026-12-31)
+- `@needle-tools/usd@2.5.1` declares one runtime dependency,
+  `@needle-tools/materialx@1.8.2`, licensed **PolyForm-Noncommercial-1.0.0**.
+  It is installed by pnpm as a transitive dependency but is **not imported**
+  by the `@needle-tools/usd/runtime` entry this app uses and must not be
+  bundled or shipped; the production build output is checked for its
+  absence (see `docs/implementation/evidence/depth-libs-usd-alembic.md`).
+  Only MIT/Apache-2.0 code ships. If a future feature needs the MaterialX
+  JS package, it needs a separate license decision first.
+- The OpenUSD WASM itself contains MaterialX 1.39.5 (Apache-2.0 upstream),
+  OpenSubdiv 3.6.1 and Draco; their notices ship inside the package's
+  `THIRD_PARTY_NOTICES.txt`.
+- Alembic Ogawa writing remains NOT IMPLEMENTED (no maintained JS writer);
+  the labelled HAN-ABC1 subset is original in-repo code, not Alembic format.
+
+## Items 20 + 21 (Virtualized Geometry + Real-Time GI) Notice
+- **New third-party dependencies added**: `0` (100% clean-room TypeScript and GLSL; no GPL/Blender/Unreal code).
+
+### Item 28: MediaPipe live mocap (license-checked 2026-12-31)
+
+| Library / model | Version | License | Use | Loading |
+|---|---|---|---|---|
+| @mediapipe/tasks-vision | 1.5.0 | Apache-2.0 (npm metadata + LICENSE in tarball) | Holistic Landmarker runtime behind `apps/pwa/src/item28-mocap-panel.ts` | NOT bundled, NOT in SW precache; pinned CDN runtime JS (~168 KB) + vision WASM pair (`vision_wasm_internal.js` 345,233 B, `.wasm` 13,793,926 B, gzip ~3,835,397 B) fetched lazily only after the user presses "Start camera" and grants permission |
+| holistic_landmarker.task (float16 v1) | 1 | Apache-2.0 (BlazePose GHUM 3D / Face Mesh / Hands model cards) | Pose 33 + face 478 + blendshapes + both hands 21, one inference | 13,683,609 B from Google storage (`mediapipe-models/holistic_landmarker/.../float16/1/`), lazy on Start only |
+
+Measured alternatives (float16 v1, HTTP 200, bytes): pose_landmarker_lite
+5,777,746; face_landmarker 3,758,596; hand_landmarker 7,819,105 (three
+models = 17,355,447 B and three inferences, rejected in favour of the
+single holistic model). MoveNet/TFJS (Apache-2.0, 17 keypoints, no
+face/hand/world landmarks) also evaluated and rejected. Package unpacked
+size is 69,106,155 B, but only the vision WASM pair above is ever
+downloaded (mask-tracker/module variants unused); first Start downloads
+~28.0 MB total, zero bytes before that. Inference is on-device; video is
+never uploaded. Live inference is NOT VERIFIED in the build environment
+(third-party runtime execution was blocked by an execution-risk check);
+the conversion/retarget/record/bake pipeline is verified with labelled
+synthetic and recorded landmarks. See
+`docs/implementation/evidence/item28-live-mocap.md`.
+## Items 19 & 25 (Real Mesh Path Tracing + Geometry Nodes 318+ & Simulation Zones)
+- Zero new third-party dependencies added. All BVH, PBR/MIS integrator, À-Trous wavelet denoiser, 234 expanded Geometry Nodes, and Simulation/Repeat Zone modules are clean-room MIT TypeScript.
+
+## Items 22 + 23 (VSM, WebGPU RT, Marschner Hair, Shell/Fin Fur, Separable SSS)
+- Zero new third-party dependencies added. All code is clean-room MIT TypeScript/GLSL/WGSL derived from published academic literature.
+## HM Engine v0.16 core (proprietary, Han-owned)
+- HM Engine is proprietary software of Han Min Thein /
+  Theingabar Automotive Group. It is NOT open source and no
+  third-party licence is granted by its inclusion here.
+- Integrated as a binary module only: production WASM
+  (`apps/pwa/src/hm-core/vendor/hm_engine_wasm.mjs`, embedded WASM,
+  334 KB) plus the upstream L7 JS bridge
+  (`hm_wasm_bridge.js`, 39 KB), both byte-identical to upstream
+  HM Engine v0.16.0-step3 (HEAD bca9e83). Source provenance:
+  `hm_engine_v016_full_repo_6_fd16.zip` (kept untouched; only an
+  extracted copy was used). SHA-256 hashes are recorded in
+  `apps/pwa/src/hm-core/README.md`.
+- Generic engine pack JSON under `apps/pwa/src/hm-core/packs/`
+  are generic templates, NOT OEM validated data.
+- Loading: lazy Web Worker chunk (`hm-core-worker`, ~346 KB
+  built), fetched only when the user loads a pack in the HM
+  Engine Core panel; excluded from the service-worker precache.
+
+
+### Explosion/weather depth wave (2026-12-31)
+- **New third-party libraries added:** None (0). OpenVDB/NanoVDB
+  (MPL-2.0) were evaluated and NOT adopted this wave: OpenVDB needs
+  oneTBB/Blosc/Boost/Imath and has no official WASM build; NanoVDB
+  core is header-only and is the future vendoring candidate (Han
+  decision, MPL-2.0 obligations then). The sparse volume, cloud
+  march, weather and blast coupling are clean-room TypeScript.
+  Detail: `docs/implementation/evidence/depth-explosion-weather.md`.
+## Items 26 + 27 (Simulation GPU Scale & Visual Scripting Depth)
+- Zero new third-party dependencies added. All simulation kernels, WGSL sources, spatial hash, XPBD cloth, two-way coupling, visual scripting graph/VM, and UI panels are 100% clean-room TypeScript/WGSL.
+### Electrical depth (ngspice evaluation, 2026-12-31)
+- **New third-party libraries added:** None (0). ngspice was
+  evaluated but NOT vendored: its core is Modified (3-clause) BSD
+  with mixed-license exceptions (GPLv2+ `src/xspice/icm/table`,
+  LGPLv2 KLU/numparam/tclspice, MPL-2.0 osdi — see
+  `docs/implementation/evidence/depth-ngspice-wave.md`). The shipped
+  solver is clean-room TypeScript (subset MNA, NOT ngspice). If a
+  ngspice WASM build is vendored later, this file must gain its
+  BSD notice plus exclusion/compliance notes for the exceptions.
+
+## Render Scale (RS1–RS4)
+No new third-party dependencies were added for Render Scale (RS1–RS4). Zero GPL/LGPL packages added.
+### Skeleton/compression depth (ozz-animation + ACL evaluation, 2026-12-31)
+- **New third-party libraries added:** None (0). ozz-animation
+  (guillaumeblanc/ozz-animation @ `744eb9d99f606eda849acb0b1204f7a3dc20bca1`)
+  and ACL (nfrechette/acl @ `a029bc34fb41cf47ec155b2007a07c58b361e1b4`)
+  were verified directly upstream as **MIT** (Copyright (c) 2020
+  Guillaume Blanc; Copyright (c) 2017 Nicholas Frechette & Animation
+  Compression Library contributors), as is ACL's RTM dependency
+  (Copyright (c) 2018 Nicholas Frechette & Realtime Math contributors).
+  An execution-risk check blocked vendoring/building the cloned trees
+  in this environment, so no upstream code or WASM ships; the shipped
+  runtime/compression is clean-room TypeScript, labelled NOT
+  ozz-animation / NOT ACL. When vendoring is approved, this file must
+  gain the three MIT copyright/permission notices and the LICENSE
+  files must ship with the trees. Detail:
+  `docs/implementation/evidence/depth-ozz-acl-wave.md`,
+  pins in `third_party/ozz-acl/README.md`.
+
+### Sculta adoption (Han approved earlier; verified 2026-12-31)
+
+| Library | Version | License | Use | Loading |
+|---|---|---|---|---|
+| Sculta (wrong-nebula/sculta) | 0.6.0 @ b7079ac | MIT (Copyright (c) 2026 wrong-nebula and Sculta contributors; verified directly from the `LICENSE` file at tag v0.6.0) | Agent-first polyhedral modeling helper behind `apps/pwa/src/hybrid-sculta.ts` (Sculta-Pipe eval, invariants, GLB/OBJ/STL/STEP/3MF/SVG/PNG export) + English-only panel + `sculta_model` agent tool descriptor | Lazy dynamic import on panel Run / agent call; WASM 3,450,340 B + JS glue 27,643 B, excluded from SW precache |
+
+- **GPL history:** Sculta v0.5.1 and earlier (and the deprecated
+  `forma-3d` npm package) are GPL-3.0-or-later and stay so. MIT
+  applies from v0.6.0 onward. Only v0.6.0 files are vendored here;
+  no pre-v0.6.0 code may be copied into this project.
+- **Vendored unmodified, SHA-256 pinned** in
+  `third_party/sculta/README.md` (LICENSE text ships in
+  `third_party/sculta/LICENSE`); the adapter re-verifies the WASM
+  hash at load and refuses to instantiate on mismatch.
+- **Execution risk:** the WASM module has zero imports (no host,
+  filesystem, network, clock or RNG access); the JS glue is the
+  upstream browser/edge entry with no Node built-ins and no
+  eval/Function. No npm dependency or install script is taken.
+- **Fallback (labelled):** clean-room `depth-modeling` stack +
+  manifold-3d boolean adapter; never silently substituted for a
+  Sculta result. Canonical-scene import of Sculta output is NOT
+  implemented (GLB file download / agent result only).

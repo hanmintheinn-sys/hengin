@@ -1,0 +1,52 @@
+{
+  "id": "./",
+  "name": "Independent 3D",
+  "short_name": "Ind3D",
+  "description": "Local-first 3D creation: model, modifiers, material, light, animate and render on your phone, offline. No account, no cloud required.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#1a1d23",
+  "theme_color": "#1a1d23",
+  "categories": [
+    "graphics",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icons/icon.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/app.png",
+      "sizes": "1100x750",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Independent 3D viewport through active camera with hierarchy eye/lock and render panel"
+    }
+  ]
+}
