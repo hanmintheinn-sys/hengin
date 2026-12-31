@@ -1,0 +1,1 @@
+export{r as volumetricLightScatteringPassPixelShaderWGSL}from"./babylon-preview-B4lZftiM.js";

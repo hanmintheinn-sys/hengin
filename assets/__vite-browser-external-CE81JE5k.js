@@ -1,0 +1,1 @@
+import{am as e}from"./index-BNECAIRO.js";var t=e(((e,t)=>{t.exports={}}));export default t();export{t};
