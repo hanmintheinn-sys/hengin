@@ -1,1 +1,0 @@
-export{m as volumetricLightScatteringPixelShaderWGSL}from"./babylon-preview-dVYl-Hy5.js";

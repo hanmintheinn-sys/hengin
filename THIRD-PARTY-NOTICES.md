@@ -233,3 +233,10 @@ No new third-party dependencies were added for Render Scale (RS1–RS4). Zero GP
   manifold-3d boolean adapter; never silently substituted for a
   Sculta result. Canonical-scene import of Sculta output is NOT
   implemented (GLB file download / agent result only).
+
+### NanoVDB vendoring (B09 / item 86, 2026-12-31)
+
+| Library | Version | License | Use | Loading |
+|---|---|---|---|---|
+| NanoVDB (AcademySoftwareFoundation/openvdb `nanovdb/` subtree) | 32.11.0 @ v14.0.0 `ecae2bda85744412b0cd47e1b8e1e4e76beb7b88` | Apache-2.0 (verified directly from repo-root `LICENSE` + per-file SPDX headers at that commit; upstream relicensed from MPL-2.0, see `RE-LICENSE_NOTE.txt` — earlier "MPL evaluate" notes superseded). `math/HalfLite.h` also carries a BSD-3-Clause Imath notice (Copyright Contributors to the OpenEXR Project), retained in-file. | Real sparse-volume grids (fog/level-set primitives, accessor sampling, raw buffer + `.nvdb` Codec::NONE/ZIP round-trip, Full-checksum verify on load (B11)) behind `apps/pwa/src/hybrid-nanovdb.ts`; 19 headers vendored unmodified in `third_party/nanovdb/include/` with LICENSE, SHA-256 pinned in `third_party/nanovdb/README.md`, built to WASM with emscripten + original Han shim. No OpenVDB `.vdb` import, no BLOSC codec, no CUDA. ZIP via zlib (below). | Lazy dynamic import; WASM 402,364 B + JS glue 71,373 B, excluded from SW precache. Panel wiring B10; device NOT VERIFIED. |
+| zlib (madler/zlib, via emscripten port `-sUSE_ZLIB=1`) | 1.4 (port tag `v1.4`, `zlibVersion()` measured) | Zlib license (permissive; notice in upstream `zlib.h`) | NanoVDB `Codec::ZIP` compression inside the NanoVDB WASM chunk only (B11); no other use. | Compiled into lazy NanoVDB WASM (+56,922 B vs B09 chunk), excluded from SW precache; device NOT VERIFIED. |
