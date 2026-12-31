@@ -8,6 +8,9 @@ no Blender code is used.
 | Library | Version | License | Use | Loading |
 |---|---|---|---|---|
 | @dimforge/rapier3d-compat (Rapier) | 0.21.0 | Apache-2.0 | Physics adapter behind hybrid-physics contract; current solver remains fallback | Lazy chunk on selection, excluded from SW precache |
+| jolt-physics (JoltPhysics.js) | 1.1.2 | MIT | Optional physics backend behind hybrid-physics contract | Lazy wasm-compat chunk 3,235,858 B on selection, excluded from SW precache |
+| ammojs-typed (Bullet/ammo.js) | 1.1.0 | MIT (wrapper/types); zlib (Bullet core) | Optional physics backend behind hybrid-physics contract | Lazy JS 453,324 B + WASM 750,028 B on selection, excluded from SW precache |
+| physx-js-webidl (NVIDIA PhysX 5.12) | 2.9.1 | MIT (bindings); BSD-3-Clause (PhysX SDK) | Optional physics backend behind hybrid-physics contract; web-only build | Lazy JS 4,848,848 B + WASM 5,407,752 B on selection, excluded from SW precache |
 | manifold-3d (Manifold) | 4.0.0 | Apache-2.0 | Boolean/CSG adapter behind hybrid-boolean contract | Lazy chunk+WASM on click, excluded from SW precache |
 | three (Three.js) incl. FBXLoader/USDLoader addons | 0.188.0 | MIT | Renderer adapter; FBX/USD import validation | Loaders lazy per format |
 | fflate (bundled in three examples) | 0.8.4 | MIT | ZIP/deflate for FBX/USD loaders | Shared lazy chunk |
@@ -240,3 +243,36 @@ No new third-party dependencies were added for Render Scale (RS1–RS4). Zero GP
 |---|---|---|---|---|
 | NanoVDB (AcademySoftwareFoundation/openvdb `nanovdb/` subtree) | 32.11.0 @ v14.0.0 `ecae2bda85744412b0cd47e1b8e1e4e76beb7b88` | Apache-2.0 (verified directly from repo-root `LICENSE` + per-file SPDX headers at that commit; upstream relicensed from MPL-2.0, see `RE-LICENSE_NOTE.txt` — earlier "MPL evaluate" notes superseded). `math/HalfLite.h` also carries a BSD-3-Clause Imath notice (Copyright Contributors to the OpenEXR Project), retained in-file. | Real sparse-volume grids (fog/level-set primitives, accessor sampling, raw buffer + `.nvdb` Codec::NONE/ZIP round-trip, Full-checksum verify on load (B11)) behind `apps/pwa/src/hybrid-nanovdb.ts`; 19 headers vendored unmodified in `third_party/nanovdb/include/` with LICENSE, SHA-256 pinned in `third_party/nanovdb/README.md`, built to WASM with emscripten + original Han shim. No OpenVDB `.vdb` import, no BLOSC codec, no CUDA. ZIP via zlib (below). | Lazy dynamic import; WASM 402,364 B + JS glue 71,373 B, excluded from SW precache. Panel wiring B10; device NOT VERIFIED. |
 | zlib (madler/zlib, via emscripten port `-sUSE_ZLIB=1`) | 1.4 (port tag `v1.4`, `zlibVersion()` measured) | Zlib license (permissive; notice in upstream `zlib.h`) | NanoVDB `Codec::ZIP` compression inside the NanoVDB WASM chunk only (B11); no other use. | Compiled into lazy NanoVDB WASM (+56,922 B vs B09 chunk), excluded from SW precache; device NOT VERIFIED. |
+
+### CC0 asset libraries (Han authorized 2026-12-31)
+- Poly Haven (polyhaven.com): all assets CC0; live API use credited in-app
+  ("Assets from Poly Haven"). Files fetched on demand, not bundled.
+- Kenney (kenney.nl): curated pack catalog, all packs CC0, attribution not
+  required (credited in-app anyway). Pack binaries are not bundled; users
+  download from kenney.nl and import GLB.
+- ambientCG (ambientcg.com): all assets CC0 1.0 (docs.ambientcg.com/license,
+  checked 2027-01-01), credit optional (shown in-app). Keyless API v2
+  catalog adapter; per-resolution ZIPs fetched on user click, not bundled.
+  Browser CORS NOT VERIFIED on device.
+- Quaternius (quaternius.com): curated pack catalog only, binaries not
+  bundled or redistributed. Most kits CC0, some kits Quaternius Asset
+  License (QAL: commercial use OK, no credit, standalone redistribution
+  forbidden) — license is per-pack; panel labels every pack
+  "CC0/QAL check pack page" (checked 2027-01-01).
+- Poly Pizza (poly.pizza): per-model licenses; adapter keeps ONLY CC0 and
+  CC-BY (NC/SA/ND dropped), CC-BY attribution shown per model. Free API
+  key required, held in memory only, never stored. Files fetched on user
+  click, not bundled.
+
+
+## Plugin wave (2026-12-31)
+- three-gpu-pathtracer 0.0.31 — MIT (Garrett Johnson); three-mesh-bvh 0.10.1 — MIT. Lazy chunks, excluded from precache.
+- oidn-webgpu 0.7.1 — MIT (pissang); OIDN weights Apache-2.0, not bundled yet.
+- EffekseerForWebGL 1.80.8 — MIT (Copyright (c) 2011 Effekseer Project), official release binary vendored unmodified 2026-12-31 (H122): apps/pwa/src/effekseer/effekseer.min.js 168,668 B + effekseer.wasm 1,403,622 B, lazy ?url assets excluded from SW precache; LICENSE + effekseer.d.ts in third_party/effekseer/ (hashes there). Device playback NOT VERIFIED.
+- ozz-animation 0.17.0 @ 744eb9d9 — MIT (Copyright (c) 2020 Guillaume Blanc); ACL 2.2.99-dev @ a029bc34 — MIT (Copyright (c) 2017 Nicholas Frechette & Animation Compression Library contributors); RTM 2.4.99-dev @ f3554f25 — MIT (Copyright (c) 2018 Nicholas Frechette). Vendored unmodified 2026-12-31 (H119), runtime sources only, LICENSE files + SHA-256 manifest in third_party/ozz-acl/, built with original Han shim to lazy WASM 587,880 B + JS 9,347 B (apps/pwa/src/plugin-ozz-acl/), excluded from SW precache. Device NOT VERIFIED.
+- postprocessing 6.39.7 — Zlib (Copyright (c) 2015 Raoul van Rueschen). EffectComposer/Bloom/Vignette/SMAA/ToneMapping lazy adapter (apps/pwa/src/plugin-postprocessing.ts), peer three >=0.168.0 <0.189.0, ESM 636,860 B / gzip 158,349 B before tree-shaking, excluded from SW precache. Device NOT VERIFIED.
+- cannon-es 0.20.0 — MIT (license field + LICENSE in package, checked 2027-01-01). RaycastVehicle lazy adapter (apps/pwa/src/hybrid-cloth-hair-vehicle.ts), dist ESM 346,256 B measured, excluded from SW precache (dynamic import only). Device NOT VERIFIED.
+- Cloth/hair/vehicle inspire-only (NOT bundled, no code/assets taken): PositionBasedDynamics (MIT), AMD TressFX (MIT), mesh-2-hair (MIT), any-hair (Apache-2.0), DrivePhysicsLab (MIT). Catalog in packages/core/src/cloth-hair-vehicle-united.ts.
+- howler 2.2.4 — MIT (Copyright (c) 2013-2020 James Simpson and GoldFire Studios, Inc.). Spatial playback lazy adapter (apps/pwa/src/plugin-battlefield.ts via plugin-battlefield-lib anchor), excluded from SW precache. Device audio NOT VERIFIED.
+- tone 15.1.22 — MIT (Copyright (c) 2014-2020 Yotam Mann). Synth/effects layers lazy adapter (same anchor chunk), excluded from SW precache. Device audio NOT VERIFIED.
+- Battlefield inspire-only (NOT bundled): Voro++ modified BSD (C++ Voronoi, own fracture instead), Omnitone Apache-2.0 (dormant), Resonance Audio Apache-2.0 (archived), AllWeatherJS MIT (three <0.188 conflict, not on npm). three-pinata rejected (license undetectable), FMOD/Wwise proprietary rejected.
