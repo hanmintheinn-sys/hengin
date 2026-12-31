@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Independent 3D",
-  "short_name": "Ind3D",
-  "description": "Local-first 3D creation: model, modifiers, material, light, animate and render on your phone, offline. No account, no cloud required.",
+  "name": "Hengin",
+  "short_name": "Hengin",
+  "description": "Hengin — Local-first 3D creation: model, sculpt, material, light, animate and render on your phone, offline. No account, no cloud required.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#1a1d23",
-  "theme_color": "#1a1d23",
+  "background_color": "#11141a",
+  "theme_color": "#11141a",
   "categories": [
     "graphics",
     "productivity",
@@ -46,7 +46,7 @@
       "sizes": "1100x750",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Independent 3D viewport through active camera with hierarchy eye/lock and render panel"
+      "label": "Hengin 3D editor viewport with mobile-first workspace shell"
     }
   ]
 }

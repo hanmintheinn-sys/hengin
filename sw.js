@@ -1,7 +1,7 @@
 // Offline shell + user-visible updates (ADR-020): a new worker waits
 // until the user accepts the update prompt; it never force-reloads
 // over unsaved work and never serves a stale shell forever.
-const CACHE="ind3d-v59";
+const CACHE="hengin-v60";
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
  let assets=[]; try{assets=await (await fetch("./precache.json")).json();}catch{}
