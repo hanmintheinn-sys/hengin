@@ -1,0 +1,1 @@
+import{c as e,s as t}from"./babylon-core-Bx5cxoiv.js";t();export{e as textureProcessorPixelShaderWGSL};

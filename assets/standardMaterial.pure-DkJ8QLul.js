@@ -1,0 +1,1 @@
+import{ant as e,int as t,ont as n,rnt as r}from"./babylon-accessibility--7K2Pnc5.js";n();export{r as RegisterStandardMaterial,t as StandardMaterial,e as StandardMaterialDefines};

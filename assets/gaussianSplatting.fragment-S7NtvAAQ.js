@@ -1,0 +1,1 @@
+import{Nt as e,Pt as t}from"./babylon-core-Bx5cxoiv.js";t();export{e as gaussianSplattingPixelShader};

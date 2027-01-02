@@ -1,0 +1,1 @@
+export{gt as fireVertexShader}from"./babylon-materials-CFGSL9Wl.js";

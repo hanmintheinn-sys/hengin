@@ -1,0 +1,1 @@
+export{st as KHR_materials_diffuse_roughness}from"./babylon-loaders-DlyR7uiK.js";

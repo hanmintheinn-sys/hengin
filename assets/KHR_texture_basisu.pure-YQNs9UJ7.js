@@ -1,0 +1,1 @@
+export{v as KHR_texture_basisu}from"./babylon-loaders-DlyR7uiK.js";

@@ -1,0 +1,1 @@
+export{ot as gradientVertexShaderWGSL}from"./babylon-materials-CFGSL9Wl.js";

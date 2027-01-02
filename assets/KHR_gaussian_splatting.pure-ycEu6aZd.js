@@ -1,0 +1,1 @@
+export{It as KHR_gaussian_splatting}from"./babylon-loaders-DlyR7uiK.js";

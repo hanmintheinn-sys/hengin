@@ -1,0 +1,1 @@
+export{g as skyPixelShader}from"./babylon-materials-CFGSL9Wl.js";

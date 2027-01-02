@@ -1,0 +1,1 @@
+export{in as EXT_mesh_gpu_instancing,an as RegisterEXT_mesh_gpu_instancing}from"./babylon-loaders-DlyR7uiK.js";

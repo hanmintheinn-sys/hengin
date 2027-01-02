@@ -1,0 +1,1 @@
+import{D8 as e,O8 as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as bonesVertexWGSL};

@@ -1,0 +1,1 @@
+export{un as EXT_lights_area}from"./babylon-loaders-DlyR7uiK.js";

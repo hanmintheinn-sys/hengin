@@ -1,0 +1,1 @@
+export{Rt as KHR_draco_mesh_compression}from"./babylon-loaders-DlyR7uiK.js";

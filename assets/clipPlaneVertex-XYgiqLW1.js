@@ -1,0 +1,1 @@
+import{oI as e,sI as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as clipPlaneVertexWGSL};

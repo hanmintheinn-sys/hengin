@@ -1,0 +1,1 @@
+export{U as KHR_materials_sheen}from"./babylon-loaders-DlyR7uiK.js";

@@ -1,0 +1,1 @@
+export{B as msdfVertexShaderWGSL}from"./babylon-addons-CkkH_6ct.js";

@@ -1,0 +1,1 @@
+import{$z as e,eB as t,nB as n,tB as r}from"./babylon-accessibility--7K2Pnc5.js";n();export{e as OpenPBRMaterial,t as OpenPBRMaterialDefines,r as RegisterOpenpbrMaterial};

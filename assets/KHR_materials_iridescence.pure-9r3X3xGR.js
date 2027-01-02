@@ -1,0 +1,1 @@
+export{Y as KHR_materials_iridescence}from"./babylon-loaders-DlyR7uiK.js";

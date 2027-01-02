@@ -1,0 +1,1 @@
+export{Ln as FBXFileLoader}from"./babylon-loaders-DlyR7uiK.js";

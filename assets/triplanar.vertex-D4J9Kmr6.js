@@ -1,0 +1,1 @@
+export{a as triplanarVertexShaderWGSL}from"./babylon-materials-CFGSL9Wl.js";

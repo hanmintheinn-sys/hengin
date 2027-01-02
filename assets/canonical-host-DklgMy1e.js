@@ -1,0 +1,1 @@
+var e=null;function t(t){e=t}function n(){return e}function r(e,t,n,r){if(t===null)return new Set;if(t!==void 0&&!e.has(t))return new Set(r(t)?[t]:[]);let i=new Set([...e].filter(r));return n&&r(n)&&i.add(n),i}export{t as n,r,n as t};

@@ -1,0 +1,1 @@
+export{n as waterPixelShaderWGSL}from"./babylon-materials-CFGSL9Wl.js";

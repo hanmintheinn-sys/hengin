@@ -1,0 +1,1 @@
+export{$ as KHR_materials_fuzz}from"./babylon-loaders-DlyR7uiK.js";

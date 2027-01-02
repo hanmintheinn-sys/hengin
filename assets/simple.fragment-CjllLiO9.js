@@ -1,0 +1,1 @@
+export{b as simplePixelShader}from"./babylon-materials-CFGSL9Wl.js";

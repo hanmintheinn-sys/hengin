@@ -1,0 +1,1 @@
+export{N as KHR_materials_volume}from"./babylon-loaders-DlyR7uiK.js";

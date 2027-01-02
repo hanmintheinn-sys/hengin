@@ -1,0 +1,1 @@
+export{rt as KHR_materials_dispersion}from"./babylon-loaders-DlyR7uiK.js";

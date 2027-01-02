@@ -1,0 +1,1 @@
+import{Et as e,Tt as t}from"./babylon-core-Bx5cxoiv.js";t();export{e as lod3DPixelShader};

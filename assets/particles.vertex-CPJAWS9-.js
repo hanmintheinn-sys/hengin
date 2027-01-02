@@ -1,0 +1,1 @@
+import{nf as e,tf as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as particlesVertexShader};

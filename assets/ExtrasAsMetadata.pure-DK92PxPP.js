@@ -1,0 +1,1 @@
+export{Xt as ExtrasAsMetadata}from"./babylon-loaders-DlyR7uiK.js";

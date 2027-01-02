@@ -1,0 +1,1 @@
+import{_5 as e,v5 as t}from"./babylon-accessibility--7K2Pnc5.js";e();export{t as morphTargetsVertexDeclaration};

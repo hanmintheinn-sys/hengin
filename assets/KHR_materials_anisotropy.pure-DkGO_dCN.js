@@ -1,0 +1,1 @@
+export{pt as KHR_materials_anisotropy}from"./babylon-loaders-DlyR7uiK.js";

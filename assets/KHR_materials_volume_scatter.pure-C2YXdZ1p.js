@@ -1,0 +1,1 @@
+export{j as KHR_materials_volume_scatter}from"./babylon-loaders-DlyR7uiK.js";

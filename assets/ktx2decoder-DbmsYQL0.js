@@ -1,0 +1,1 @@
+export{t as KTX2Decoder}from"./babylon-Co_3E7BI.js";

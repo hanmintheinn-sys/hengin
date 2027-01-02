@@ -1,0 +1,1 @@
+import{_ as e,v as t}from"./babylon-core-Bx5cxoiv.js";e();export{t as selectionPixelShaderWGSL};

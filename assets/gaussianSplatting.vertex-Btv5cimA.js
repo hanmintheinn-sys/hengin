@@ -1,0 +1,1 @@
+import{Q as e,Z as t}from"./babylon-core-Bx5cxoiv.js";e();export{t as gaussianSplattingVertexShaderWGSL};

@@ -1,0 +1,1 @@
+export{lt as KHR_materials_coat}from"./babylon-loaders-DlyR7uiK.js";

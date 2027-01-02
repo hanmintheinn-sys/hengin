@@ -1,0 +1,1 @@
+export{on as EXT_lights_image_based}from"./babylon-loaders-DlyR7uiK.js";

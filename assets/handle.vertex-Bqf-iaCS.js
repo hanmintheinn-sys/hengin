@@ -1,0 +1,1 @@
+import{b as e,y as t}from"./babylon-accessibility--7K2Pnc5.js";e();export{t as handleVertexShader};

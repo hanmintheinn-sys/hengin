@@ -1,0 +1,1 @@
+import{X as e,Y as t}from"./babylon-core-Bx5cxoiv.js";e();export{t as gaussianSplattingVoxelPixelShaderWGSL};

@@ -1,0 +1,1 @@
+import{Tk as e,wk as t}from"./babylon-accessibility--7K2Pnc5.js";e();export{t as KhronosTextureContainer2};

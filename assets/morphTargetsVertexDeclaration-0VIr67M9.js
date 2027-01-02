@@ -1,0 +1,1 @@
+import{L8 as e,R8 as t}from"./babylon-accessibility--7K2Pnc5.js";e();export{t as morphTargetsVertexDeclarationWGSL};

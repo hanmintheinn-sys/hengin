@@ -295,3 +295,72 @@ No new third-party dependencies were added for Render Scale (RS1–RS4). Zero GP
   meshoptimizer/motion-matching/ozz-animation/ufbx/univrm,
   SunPro-fdlibm, Zlib buss-ik/puff).
 - FSR/Spark/MuJoCo united (2027-01-01, Han take-all): @pmndrs/upscaler 0.6.2 MIT (AMD FSR portions MIT) + @pmndrs/downsampler 0.1.1 MIT, WebGPU-only lazy, fallback-native labelled NOT upscaled; @sparkjsdev/spark 2.5.0 MIT Gaussian splatting WebGL2 lazy; @mujoco/mujoco 4.2.0 Apache-2.0 real WASM lazy (pendulum/settle/raycast/impulse verified Node), PBD XPBD own subset. All excluded from SW precache; device/Adreno NOT VERIFIED; NOT Unreal/Chaos/Cycles parity.
+
+## Render libraries united (ledger 71, 2027-01-02, Han take-all)
+- @bb-studio/ocio 0.0.12 — BSD-3-Clause (Copyright (c) 2026 promto-c; unofficial OpenColorIO WASM bindings, not affiliated/endorsed by the OpenColorIO project) bundling OpenColorIO 2.5.2 BSD-3-Clause (Copyright Contributors to the OpenColorIO Project) + Naga 29.0.0 MIT OR Apache-2.0 (webgpu entry only, NOT imported). No official OCIO npm package exists (checked 2027-01-02). Unpacked 6,459,337 B; ocio-wasm.wasm 4,757,333 B + glue 94,431 B lazy via plugin-lib-ocio, excluded from SW precache. ACES builtin configs; fallback sRGB labelled NOT OCIO/ACES. Device NOT VERIFIED.
+- NanoVDB 32.11.0 — already taken B09/B11 (Apache-2.0 vendored, see NanoVDB vendoring section above); ledger 71 catalog entry only, not duplicated, no new bytes.
+- Embree 4.5.0 / OSPRay 3.x — Apache-2.0 (RenderKit official), SPIKE BLOCKED, NOT bundled: no npm package, no official browser WASM build (native ISPC/SYCL). Typed contract + labelled three-mesh-bvh 0.10.1 MIT / three-gpu-pathtracer 0.0.31 MIT fallback; never labelled Embree/OSPRay.
+- filament 1.53.4 — Apache-2.0 (Google, official npm, google/filament), unpacked 3,862,803 B; filament.wasm 3,562,806 B + filament.js 218,482 B lazy via plugin-lib-filament, excluded from SW precache; transitive gl-matrix (Apache-2.0). WebGL2 benchmark only; Three remains production renderer. Device NOT VERIFIED.
+
+## Modeling libraries (ledger 72, Han take-all 2027-01-02)
+- OpenSubdiv 3.6.1 (tag v3_6_1) — Modified Apache-2.0 (LICENSE.txt + NOTICE.txt vendored in third_party/opensubdiv/). Far/Vtr/Sdc subset vendored unmodified (71 files, 1,272,861 B) + original Han shim, built with emscripten to lazy WASM 109,019 B + JS 9,226 B (apps/pwa/src/modeling-libs/opensubdiv.*), excluded from SW precache. No npm WASM package exists (registry 404s checked). @needle-tools/usd's bundled OpenSubdiv 3.6.1 is internal-only (Hydra adaptive-subdivision toggles, no Far API, no canonical mesh in/out), so this is not a duplicate surface. Uniform refinement only; no Bfr/Hbr/OSD GPU. Device NOT VERIFIED.
+- mikktspace 1.1.1 — MIT (Copyright (c) 2021 Don McCurdy), npm pinned exact. Real MikkTSpace tangents WASM 41,921 B, lazy dynamic import, excluded from precache. Device NOT VERIFIED.
+- xatlas-wasm 0.2.0 — MIT (Copyright (c) 2026 Alexander Klingenbeck); upstream xatlas MIT (Copyright (c) 2018-2020 Jonathan Young, NOTICE in package), npm pinned exact. Real xatlas charting/LSCM/packing WASM 173,401 B + JS 49,938 B, lazy, excluded from precache. xatlas-three rejected as Three-coupled duplicate. Device NOT VERIFIED.
+- libigl 2.5.0 @ 6ef11ac MPL2 subset + Eigen 3.4.0 MPL2 subset — MPL-2.0 (LICENSE.MPL2 / COPYING.MPL2 vendored in third_party/libigl/). 66 igl files (cotmatrix, gaussian_curvature, per_vertex_normals closure) + 247 Eigen headers actually included, vendored unmodified + original Han shim, EIGEN_MPL2_ONLY build, lazy WASM 71,837 B + JS 11,394 B, excluded from precache. igl/copyleft GPL modules (cgal/tetgen/quadprog/marching_cubes/opengl2) REJECTED — not vendored/compiled/linked. Device NOT VERIFIED.
+
+## Mesh/format libraries (lane C, 2027-01-02, Han take-all, ledger 73)
+- draco3d 1.5.9 — Apache-2.0 (Google Draco; license field in package,
+  checked 2027-01-02; full Apache-2.0 text at
+  https://www.apache.org/licenses/LICENSE-2.0). Encoder WASM
+  360,048 B (gzip 104,579) + glue 50,019 B, decoder WASM 272,672 B
+  (gzip 81,648) + glue 55,120 B, lazy via plugin-lib-draco anchor,
+  excluded from SW precache. KHR_draco_mesh_compression encode on
+  GLB export, decode bridge on canonical GLB import. Draco is lossy
+  quantization. three 0.188 DRACOLoader superseded (decode-only, no
+  GLTFLoader wiring); @needle-tools/usd bundled Draco notices are
+  USD-internal, not reused. Device NOT VERIFIED.
+- @gltf-transform/core 4.5.1, @gltf-transform/extensions 4.5.1,
+  @gltf-transform/functions 4.5.1 — MIT (Copyright (c) 2024 Don
+  McCurdy; LICENSE.md in each package, checked 2027-01-02).
+  dist/index.js 209,490 / 257,940 / 230,980 B before tree-shaking,
+  lazy via plugin-lib-gltf-transform anchor, excluded from SW
+  precache. dedup/prune/draco transforms + ALL_EXTENSIONS import
+  registration. Transitive: property-graph 4.1.0 MIT, ktx-parse
+  1.1.0 MIT, ndarray 1.1.1 / ndarray-ops 1.2.2 / ndarray-lanczos
+  0.3.0 / ndarray-pixels 5.2.0 MIT (plus cwise-compiler, iota-array,
+  uniq, is-buffer MIT). ndarray-pixels pulls sharp 0.35.6
+  (Apache-2.0, with @img/sharp-* platform binaries) as an
+  install-time Node dependency only: its browser entry does not
+  import sharp and sharp is not in the shipped bundle (build-output
+  grep in lane evidence). Texture-resize functions are not wired.
+  Device NOT VERIFIED.
+
+## Hair depth lane (2027-01-02)
+- AMD TressFX (GPUOpen-Effects/TressFX): MIT license verified 2027-01-02 via the official GPUOpen-Effects GitHub org listing (TressFX repo tagged MIT). Inspire-only in this lane: NO TressFX code or assets copied or bundled; guide/child strand approach reimplemented clean-room in `packages/core/src/hair-depth.ts` (own XPBD guides in `sim-hair.ts`, own Marschner-ish shading in `hair-shading.ts`, own WGSL/GLSL sources). If TressFX code is ever taken, its MIT copyright/permission notice must be added here first.
+- Zero new third-party dependencies added in this lane.
+
+## AI agent libraries (2027-01-02, Han take-all, ledger 78)
+- ai 7.1.23 + @ai-sdk/openai-compatible 3.0.112 — Apache-2.0
+  (Vercel AI SDK, primary provider/streaming/tool loop).
+- zod 4.6.7 — MIT (single deduped schema copy for all peers).
+- @openai/agents 0.25.0 — MIT (agent loop/handoff; sandbox and
+  realtime subpaths not imported).
+- @langchain/core 1.5.7 + @langchain/langgraph 1.8.2 — MIT
+  (messages subpath + /web graph entry only).
+- @modelcontextprotocol/sdk 1.32.3 — MIT (client + StreamableHTTP
+  subpaths only; express/hono server side not bundled).
+- @huggingface/transformers 4.4.0 — Apache-2.0 (offline ML;
+  shares onnxruntime-web 1.31.1 MIT with existing ONNX plugin;
+  model weights NOT bundled; sharp/onnxruntime-node install-time
+  only, not shipped).
+All lazy via plugin-ai-agent-libs panel chunk, precache-excluded.
+Device NOT VERIFIED.
+## Render gap C lane (ledger 78, 2027-01-02)
+- Zero new third-party dependencies. New take is addons already
+  inside the installed three 0.188.0 package (MIT, see three
+  entry above): examples/jsm LUTPass (2,238 B source),
+  BokehPass (5,532 B + BokehShader 5,934 B), SMAAPass
+  (50,379 B + SMAAShader 15,014 B), EffectComposer/RenderPass/
+  OutputPass, lazy via apps/pwa/src/plugin-lib-three-addons.ts
+  anchor, excluded from SW precache by the "plugin-" rule.
+  Device/Adreno NOT VERIFIED.

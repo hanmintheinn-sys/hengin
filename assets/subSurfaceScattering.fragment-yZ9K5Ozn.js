@@ -1,0 +1,1 @@
+import{d as e,f as t}from"./babylon-core-Bx5cxoiv.js";e();export{t as subSurfaceScatteringPixelShaderWGSL};

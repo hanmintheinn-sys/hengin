@@ -1,0 +1,1 @@
+export{Tt as KHR_interactivity,Ot as _RegisterKHRInteractivityRuntime}from"./babylon-loaders-DlyR7uiK.js";

@@ -1,0 +1,1 @@
+export{i as PBRMaterialLoadingAdapter}from"./babylon-loaders-DlyR7uiK.js";

@@ -1,0 +1,1 @@
+import{b$ as e,x$ as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as boundingInfoComputeShaderWGSL};

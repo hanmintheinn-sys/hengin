@@ -1,0 +1,1 @@
+export{Qt as EXT_texture_webp}from"./babylon-loaders-DlyR7uiK.js";

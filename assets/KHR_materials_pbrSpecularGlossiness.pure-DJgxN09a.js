@@ -1,0 +1,1 @@
+export{q as KHR_materials_pbrSpecularGlossiness}from"./babylon-loaders-DlyR7uiK.js";

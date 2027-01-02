@@ -1,0 +1,1 @@
+export{dt as KHR_materials_clearcoat}from"./babylon-loaders-DlyR7uiK.js";

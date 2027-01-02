@@ -1,0 +1,1 @@
+export{m as KHR_xmp_json_ld}from"./babylon-loaders-DlyR7uiK.js";

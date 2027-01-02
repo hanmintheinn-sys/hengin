@@ -1,0 +1,1 @@
+import{dtt as e,ftt as t,utt as n}from"./babylon-accessibility--7K2Pnc5.js";t();export{n as InstancedMesh,e as RegisterInstancedMesh};

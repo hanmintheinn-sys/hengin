@@ -1,0 +1,1 @@
+export{o as MSFT_sRGBFactors}from"./babylon-loaders-DlyR7uiK.js";

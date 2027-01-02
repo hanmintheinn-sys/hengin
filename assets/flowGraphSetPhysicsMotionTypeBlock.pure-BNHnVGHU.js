@@ -1,0 +1,1 @@
+import{Bq as e,Hq as t,Vq as n}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as FlowGraphSetPhysicsMotionTypeBlock,n as RegisterFlowGraphSetPhysicsMotionTypeBlock};

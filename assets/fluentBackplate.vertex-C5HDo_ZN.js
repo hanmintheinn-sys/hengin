@@ -1,0 +1,1 @@
+import{S as e,x as t}from"./babylon-gui-BAaWgM6a.js";e();export{t as fluentBackplateVertexShaderWGSL};

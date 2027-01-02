@@ -1,0 +1,1 @@
+import{_N as e,gN as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as shadowsFragmentFunctionsWGSL};

@@ -1,0 +1,1 @@
+export{x as shadowOnlyVertexShaderWGSL}from"./babylon-materials-CFGSL9Wl.js";

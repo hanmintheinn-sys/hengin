@@ -1,0 +1,1 @@
+export{c as MSFT_minecraftMesh}from"./babylon-loaders-DlyR7uiK.js";

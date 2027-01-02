@@ -1,0 +1,1 @@
+export{xt as atmosphereUboDeclaration}from"./babylon-addons-CkkH_6ct.js";

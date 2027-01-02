@@ -1,0 +1,1 @@
+import{Qd as e,Zd as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as particlesPixelShaderWGSL};

@@ -1,0 +1,1 @@
+import{C as e,w as t}from"./babylon-core-Bx5cxoiv.js";e();export{t as noisePixelShaderWGSL};

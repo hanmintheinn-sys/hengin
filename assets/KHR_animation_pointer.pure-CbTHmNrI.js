@@ -1,0 +1,1 @@
+export{Bt as KHR_animation_pointer,Vt as RegisterKHR_animation_pointer}from"./babylon-loaders-DlyR7uiK.js";

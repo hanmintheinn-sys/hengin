@@ -1,0 +1,1 @@
+import{a5 as e,o5 as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as bonesVertex};

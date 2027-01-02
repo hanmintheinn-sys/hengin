@@ -1,0 +1,1 @@
+export{C as KHR_node_selectability,T as _RegisterKHRNodeSelectabilityRuntime}from"./babylon-loaders-DlyR7uiK.js";

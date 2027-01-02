@@ -1,0 +1,1 @@
+export{V as KHR_materials_specular}from"./babylon-loaders-DlyR7uiK.js";

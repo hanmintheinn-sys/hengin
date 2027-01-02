@@ -1,0 +1,1 @@
+export{nn as EXT_meshopt_compression}from"./babylon-loaders-DlyR7uiK.js";

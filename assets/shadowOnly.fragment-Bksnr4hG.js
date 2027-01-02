@@ -1,0 +1,1 @@
+export{w as shadowOnlyPixelShader}from"./babylon-materials-CFGSL9Wl.js";

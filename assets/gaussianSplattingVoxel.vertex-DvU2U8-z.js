@@ -1,0 +1,1 @@
+import{Dt as e,Ot as t}from"./babylon-core-Bx5cxoiv.js";t();export{e as gaussianSplattingVoxelVertexShader};

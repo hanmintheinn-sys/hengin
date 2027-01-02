@@ -1,0 +1,1 @@
+export{y as simpleVertexShader}from"./babylon-materials-CFGSL9Wl.js";

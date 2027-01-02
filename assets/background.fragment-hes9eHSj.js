@@ -1,0 +1,1 @@
+import{mM as e,pM as t}from"./babylon-accessibility--7K2Pnc5.js";e();export{t as backgroundPixelShader};

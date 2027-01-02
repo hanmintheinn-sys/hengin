@@ -1,0 +1,1 @@
+export{T as normalVertexShaderWGSL}from"./babylon-materials-CFGSL9Wl.js";

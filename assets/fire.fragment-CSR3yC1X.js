@@ -1,0 +1,1 @@
+export{_t as firePixelShader}from"./babylon-materials-CFGSL9Wl.js";

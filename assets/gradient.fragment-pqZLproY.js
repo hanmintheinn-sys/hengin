@@ -1,0 +1,1 @@
+export{lt as gradientPixelShader}from"./babylon-materials-CFGSL9Wl.js";

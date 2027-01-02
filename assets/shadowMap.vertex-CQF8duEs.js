@@ -1,0 +1,1 @@
+import{_F as e,gF as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as shadowMapVertexShaderWGSL};

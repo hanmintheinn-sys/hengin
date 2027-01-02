@@ -1,0 +1,1 @@
+export{ft as furVertexShader}from"./babylon-materials-CFGSL9Wl.js";

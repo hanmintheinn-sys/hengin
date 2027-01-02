@@ -1,0 +1,1 @@
+export{I as lavaPixelShader}from"./babylon-materials-CFGSL9Wl.js";

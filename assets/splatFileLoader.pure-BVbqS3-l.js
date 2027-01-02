@@ -1,0 +1,1 @@
+export{On as RegisterSPLATFileLoader,kn as SPLATFileLoader}from"./babylon-loaders-DlyR7uiK.js";

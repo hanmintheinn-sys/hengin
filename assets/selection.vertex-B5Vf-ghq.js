@@ -1,0 +1,1 @@
+import{g as e,h as t}from"./babylon-core-Bx5cxoiv.js";t();export{e as selectionVertexShaderWGSL};

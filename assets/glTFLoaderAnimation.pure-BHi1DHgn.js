@@ -1,0 +1,1 @@
+export{Ut as AnimationPropertyInfo,Wt as RegisterGLTFLoaderAnimation,Gt as TransformNodeAnimationPropertyInfo,Kt as WeightAnimationPropertyInfo,qt as getQuaternion,Jt as getVector3,Yt as getWeights}from"./babylon-loaders-DlyR7uiK.js";

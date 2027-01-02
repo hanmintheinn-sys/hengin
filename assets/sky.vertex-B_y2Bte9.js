@@ -1,0 +1,1 @@
+export{p as skyVertexShaderWGSL}from"./babylon-materials-CFGSL9Wl.js";

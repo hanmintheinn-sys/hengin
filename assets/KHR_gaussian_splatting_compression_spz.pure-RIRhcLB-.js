@@ -1,0 +1,1 @@
+export{Nt as KHR_gaussian_splatting_compression_spz}from"./babylon-loaders-DlyR7uiK.js";

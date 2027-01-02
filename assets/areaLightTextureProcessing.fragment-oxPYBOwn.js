@@ -1,0 +1,1 @@
+import{Lm as e,Rm as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as areaLightTextureProcessingPixelShaderWGSL};

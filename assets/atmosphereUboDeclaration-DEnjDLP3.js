@@ -1,0 +1,1 @@
+export{ut as atmosphereUboDeclarationWGSL}from"./babylon-addons-CkkH_6ct.js";

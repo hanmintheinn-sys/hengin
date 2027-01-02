@@ -1,0 +1,1 @@
+import{b as e,y as t}from"./babylon-core-Bx5cxoiv.js";t();export{e as screenSpaceCurvaturePixelShaderWGSL};

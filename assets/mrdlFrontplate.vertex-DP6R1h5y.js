@@ -1,0 +1,1 @@
+import{a as e,o as t}from"./babylon-gui-BAaWgM6a.js";e();export{t as mrdlFrontplateVertexShader};

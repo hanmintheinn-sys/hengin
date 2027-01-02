@@ -1,0 +1,1 @@
+import{J8 as e,q8 as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as volumetricLightScatteringPassPixelShader};

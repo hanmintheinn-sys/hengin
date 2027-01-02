@@ -1,0 +1,1 @@
+export{F as KHR_materials_variants}from"./babylon-loaders-DlyR7uiK.js";

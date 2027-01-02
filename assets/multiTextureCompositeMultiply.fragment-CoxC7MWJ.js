@@ -1,0 +1,1 @@
+export{r as multiTextureCompositeMultiplyPixelShaderWGSL}from"./babylon-addons-CkkH_6ct.js";

@@ -1,0 +1,1 @@
+export{c as triplanarPixelShader}from"./babylon-materials-CFGSL9Wl.js";

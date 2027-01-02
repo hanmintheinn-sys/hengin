@@ -1,0 +1,1 @@
+import{it as e,rt as t}from"./babylon-core-Bx5cxoiv.js";t();export{e as volumetricLightingRenderVolumePixelShader};

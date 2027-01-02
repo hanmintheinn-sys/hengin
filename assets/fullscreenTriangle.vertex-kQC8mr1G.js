@@ -1,0 +1,1 @@
+export{it as fullscreenTriangleVertexShaderWGSL}from"./babylon-addons-CkkH_6ct.js";

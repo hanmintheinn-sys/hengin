@@ -1,0 +1,1 @@
+import{Is as e,Ls as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as fluidRenderingParticleThicknessVertexShader};

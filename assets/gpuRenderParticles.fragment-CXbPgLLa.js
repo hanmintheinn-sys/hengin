@@ -1,0 +1,1 @@
+import{G as e,K as t}from"./babylon-core-Bx5cxoiv.js";t();export{e as gpuRenderParticlesPixelShaderWGSL};

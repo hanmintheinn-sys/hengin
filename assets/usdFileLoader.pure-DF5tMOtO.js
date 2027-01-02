@@ -1,0 +1,1 @@
+export{wn as USDFileLoader,Tn as _RegisterUSDLoaderDependencies}from"./babylon-loaders-DlyR7uiK.js";

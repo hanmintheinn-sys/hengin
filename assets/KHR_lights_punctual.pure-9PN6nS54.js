@@ -1,0 +1,1 @@
+export{ht as KHR_lights}from"./babylon-loaders-DlyR7uiK.js";

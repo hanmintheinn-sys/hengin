@@ -1,0 +1,1 @@
+export{tt as transmittancePixelShaderWGSL}from"./babylon-addons-CkkH_6ct.js";

@@ -1,0 +1,1 @@
+export{en as EXT_texture_avif}from"./babylon-loaders-DlyR7uiK.js";

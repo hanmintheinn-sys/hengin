@@ -1,0 +1,1 @@
+export{F as lavaVertexShader}from"./babylon-materials-CFGSL9Wl.js";

@@ -1,0 +1,1 @@
+export{Ht as _RegisterKHRAnimationPointerData}from"./babylon-loaders-DlyR7uiK.js";

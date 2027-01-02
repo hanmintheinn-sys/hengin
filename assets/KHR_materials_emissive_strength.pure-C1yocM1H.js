@@ -1,0 +1,1 @@
+export{tt as KHR_materials_emissive_strength}from"./babylon-loaders-DlyR7uiK.js";

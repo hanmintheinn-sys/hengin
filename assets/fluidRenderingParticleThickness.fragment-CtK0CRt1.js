@@ -1,0 +1,1 @@
+import{_s as e,vs as t}from"./babylon-accessibility--7K2Pnc5.js";t();export{e as fluidRenderingParticleThicknessPixelShaderWGSL};

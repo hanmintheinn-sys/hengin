@@ -1,0 +1,1 @@
+export{k as KHR_mesh_quantization}from"./babylon-loaders-DlyR7uiK.js";

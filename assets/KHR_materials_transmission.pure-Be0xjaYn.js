@@ -1,0 +1,1 @@
+export{z as KHR_materials_transmission}from"./babylon-loaders-DlyR7uiK.js";
