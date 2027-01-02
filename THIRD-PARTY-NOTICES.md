@@ -15,6 +15,14 @@ no Blender code is used.
 | three (Three.js) incl. FBXLoader/USDLoader addons | 0.188.0 | MIT | Renderer adapter; FBX/USD import validation | Loaders lazy per format |
 | fflate (bundled in three examples) | 0.8.4 | MIT | ZIP/deflate for FBX/USD loaders | Shared lazy chunk |
 | @babylonjs/core | 9.40.0 | Apache-2.0 | Renderer adapter (diagnostic) | Lazy chunk |
+| @babylonjs/loaders | 9.40.0 | Apache-2.0 (BVH loader MIT) | glTF/OBJ/STL/FBX/USD/BVH/SPLAT loading, Babylon Full panel | Lazy chunk on Run, excluded from SW precache |
+| @babylonjs/gui | 9.40.0 | Apache-2.0 | Runtime 2D/3D GUI, Babylon Full panel | Lazy chunk on Run, excluded from SW precache |
+| @babylonjs/materials | 9.40.0 | Apache-2.0 | Sky/Grid/Water/Terrain/etc materials, Babylon Full panel | Lazy chunk on Run, excluded from SW precache |
+| @babylonjs/serializers | 9.40.0 | Apache-2.0 | glTF/GLB/OBJ/STL/USDZ export, Babylon Full panel | Lazy chunk on Run, excluded from SW precache |
+| @babylonjs/addons | 9.40.0 | Apache-2.0 (Atmosphere: Epic/Microsoft MIT notices in package) | Atmosphere/HtmlMesh/MSDF text/Recast navigation addons | Lazy chunk on Run, excluded from SW precache |
+| @babylonjs/accessibility | 9.40.0 | Apache-2.0 | HTML-twin screen-reader renderer (React bundled in package) | Lazy chunk on Run, excluded from SW precache |
+| @babylonjs/ktx2decoder | 9.40.0 | Apache-2.0 (Khronos KTX/Basis Apache-2.0; zstddec BSD-3-Clause) | KTX2 texture transcoding | Lazy chunk on Run, excluded from SW precache |
+| @babylonjs/smart-filters | 9.40.0 | MIT | Smart Filter post-processing blocks | Lazy chunk on Run, excluded from SW precache |
 | @needle-tools/usd (OpenUSD 0.26.11 WASM) | 2.5.1 | MIT (package); bundled OpenUSD/MaterialX/OpenSubdiv/Draco notices in its THIRD_PARTY_NOTICES.txt | Real USD stage read/composition + real USDC crate authoring behind part6-usd interface (`/runtime` entry only) | Lazy chunk + WASM on first USD use, excluded from SW precache; asyncify WASM 40.8 MB (gzip 9.8 MB) or JSPI WASM 22.0 MB (gzip 5.7 MB), only the selected variant downloads |
 | alembic-web | 0.4.0 | MIT | Real Alembic Ogawa (.abc) reading behind part6-alembic interface; reader only, Ogawa writing NOT IMPLEMENTED | Lazy chunk on first Alembic use, excluded from SW precache; JS 49.9 KB (gzip 15.5 KB) |
 | opencascade.js (Open CASCADE Technology 7.4) | 1.1.1 | LGPL-2.1-only | CAD B-Rep adapter behind full-libs-occt contract (STEP AP214 import/export + tessellation; IGES export corrupt in this build, labelled) | Separate lazy chunk+WASM on CAD-mode click only, excluded from SW precache; WASM 65,864,037 bytes raw / ~13.9 MB gzip, JS glue ~330 KB; unpacked package 66.7 MB |
@@ -276,3 +284,14 @@ No new third-party dependencies were added for Render Scale (RS1–RS4). Zero GP
 - howler 2.2.4 — MIT (Copyright (c) 2013-2020 James Simpson and GoldFire Studios, Inc.). Spatial playback lazy adapter (apps/pwa/src/plugin-battlefield.ts via plugin-battlefield-lib anchor), excluded from SW precache. Device audio NOT VERIFIED.
 - tone 15.1.22 — MIT (Copyright (c) 2014-2020 Yotam Mann). Synth/effects layers lazy adapter (same anchor chunk), excluded from SW precache. Device audio NOT VERIFIED.
 - Battlefield inspire-only (NOT bundled): Voro++ modified BSD (C++ Voronoi, own fracture instead), Omnitone Apache-2.0 (dormant), Resonance Audio Apache-2.0 (archived), AllWeatherJS MIT (three <0.188 conflict, not on npm). three-pinata rejected (license undetectable), FMOD/Wwise proprietary rejected.
+- Remaining libraries united (2027-01-01, Han "ယူ"): OIDN weights rt_hdr_alb_nrm.tza 1,841,160 B Apache-2.0 (LICENSE.txt vendored public/weights/, sha256 e586ef2ff48d7fbb7611986405220ed8fc5c13ca79bfc40be4dc742fbf959e1a, source pissang/oidn-webgpu v0.7.1); recast-navigation/@recast-navigation/* 0.44.0 MIT (Isaac Mason, Recast/Detour zlib upstream), WASM 340,097 B lazy; @needle-tools/materialx 1.9.0 MIT (Needle Tools) + MaterialX Apache-2.0 (THIRD_PARTY_NOTICES.txt in package), WASM+data 4,872,941 B lazy — note older PolyForm flag in hybrid-usd.ts needs coordinator re-check vs 1.9.0 MIT LICENSE.txt; onnxruntime-web 1.31.1 MIT (Microsoft), WASM EP lazy ort-wasm-simd-threaded.wasm 14,848,852 B, WebGPU jsep NOT default, no model bundled; Basis transcoder Apache-2.0 (BinomialLLC/basis_universal via three 0.188.0 MIT) vendored public/basis/ 584,862 B + KTX2Loader lazy. All excluded from SW precache; device NOT VERIFIED.
+
+## Maul Anim (animation graph / motion matching / IK)
+- Maul Anim 0.14.0 @ 889caf8db3001100cd7a72a8f48eaf15ffab9c3e — MIT,
+  Copyright (c) 2026 Sirac Ozmen. Vendored `third_party/maul-anim/`
+  (src/include/LICENSE/LICENSES), lazy WASM chunk plugin-maul.
+  Per-file third-party notices in `third_party/maul-anim/LICENSES/`
+  (Apache-2.0-draco, BSD-3 go/libvpx/pytorch, MIT acl/fast_float/godot/
+  meshoptimizer/motion-matching/ozz-animation/ufbx/univrm,
+  SunPro-fdlibm, Zlib buss-ik/puff).
+- FSR/Spark/MuJoCo united (2027-01-01, Han take-all): @pmndrs/upscaler 0.6.2 MIT (AMD FSR portions MIT) + @pmndrs/downsampler 0.1.1 MIT, WebGPU-only lazy, fallback-native labelled NOT upscaled; @sparkjsdev/spark 2.5.0 MIT Gaussian splatting WebGL2 lazy; @mujoco/mujoco 4.2.0 Apache-2.0 real WASM lazy (pendulum/settle/raycast/impulse verified Node), PBD XPBD own subset. All excluded from SW precache; device/Adreno NOT VERIFIED; NOT Unreal/Chaos/Cycles parity.

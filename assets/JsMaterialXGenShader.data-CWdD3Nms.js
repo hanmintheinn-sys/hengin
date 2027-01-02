@@ -1,0 +1,1 @@
+var e=new URL(`JsMaterialXGenShader.data-Br1hYcFf.txt`,import.meta.url).href;export{e as default};

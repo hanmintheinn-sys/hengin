@@ -1,0 +1,1 @@
+var e=new URL(`JsMaterialXCore-eA6prSrj.wasm`,import.meta.url).href;export{e as default};

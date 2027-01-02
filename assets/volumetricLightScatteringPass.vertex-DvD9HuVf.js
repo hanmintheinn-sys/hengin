@@ -1,1 +1,0 @@
-export{r as volumetricLightScatteringPassVertexShaderWGSL}from"./babylon-preview-Bimtsnnf.js";

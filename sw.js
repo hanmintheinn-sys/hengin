@@ -1,7 +1,7 @@
 // Offline shell + user-visible updates (ADR-020): a new worker waits
 // until the user accepts the update prompt; it never force-reloads
 // over unsaved work and never serves a stale shell forever.
-const CACHE="hengin-v62";
+const CACHE="hengin-v71";
 self.addEventListener("install",e=>{e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
  let assets=[]; try{assets=await (await fetch("./precache.json")).json();}catch{}
@@ -21,7 +21,7 @@ self.addEventListener("activate",e=>{e.waitUntil(
    .map(k=>caches.delete(k))))
   .then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
- if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;
+ if(e.request.method!=="GET"||e.request.headers.has("authorization")||new URL(e.request.url).origin!==location.origin)return;
  e.respondWith(fetch(e.request).then(res=>{
    if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}
    return res;
